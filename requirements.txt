@@ -1,0 +1,9 @@
+pmdarima
+statsmodels
+matplotlib
+pandas
+numpy
+scikit-learn
+seaborn
+fastapi
+streamlit
