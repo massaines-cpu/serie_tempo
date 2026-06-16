@@ -5,9 +5,9 @@ import matplotlib.pyplot as plt
 
 st.title("bièreees")
 
-start_date = st.date_input("Date de début", value=pd.to_datetime("1980-01-01"))
+start_date = st.date_input("date de début", value=pd.to_datetime("1980-01-01"))
 
-end_date = st.date_input("Date de fin", value=pd.to_datetime("1985-12-31"))
+end_date = st.date_input("date de fin", value=pd.to_datetime("1985-12-31"))
 
 if st.button("predire"):
 
@@ -21,20 +21,33 @@ if st.button("predire"):
     data = response.json()
 
     dates = pd.to_datetime(data["dates"])
+    history_dates = pd.to_datetime(data["history_dates"])
+    test_dates = pd.to_datetime(data["dates"])
 
     plt.figure(figsize=(12,5))
 
+# vraie donnée bleu, fenetre verte, données predites rouges
+
     plt.plot(
         dates,
-        data["real"],
-        label="Réel"
+        data["vraies"],
+        label="réel",
+        color="green",
+    )
+
+    plt.plot(
+        history_dates,
+        data["history_values"],
+        label="historique",
+        color="blue"
     )
 
     plt.plot(
         dates,
-        data["forecast"],
+        data["prédiction"],
         "--",
-        label="Prévision"
+        label="prévision",
+        color="red"
     )
 
     plt.legend()

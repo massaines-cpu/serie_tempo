@@ -4,7 +4,6 @@ import pmdarima as pm
 
 app = FastAPI()
 
-# Chargement des données au démarrage
 data = pd.read_csv("archive/monthly-beer-production-in-austr.csv")
 
 time_index = pd.date_range(
@@ -21,8 +20,8 @@ df = pd.DataFrame(
 df["Value"] = df["Value"].interpolate()
 
 
-@app.get("/forecast")
-def forecast(start_date: str, end_date: str):
+@app.get("/bieres")
+def bieres(start_date: str, end_date: str):
 
     train = df.loc[
         :pd.Timestamp(start_date) - pd.offsets.MonthEnd(1),
@@ -38,10 +37,13 @@ def forecast(start_date: str, end_date: str):
         suppress_warnings=True
     )
 
-    pred = model.predict(n_periods=len(test))
+    prediction = model.predict(n_periods=len(test))
 
     return {
+        "history_dates": train.index.strftime("%Y-%m-%d").tolist(),
+        "history_values": train.tolist(),
         "dates": test.index.strftime("%Y-%m-%d").tolist(),
-        "real": test.tolist(),
-        "forecast": pred.tolist()
+        "vraies": test.tolist(),
+        "prédiction": prediction.tolist()
     }
+

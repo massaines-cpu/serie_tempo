@@ -13,21 +13,21 @@ print(data.head())
 print(data.columns)
 
 # Étape 4 : Créer un DataFrame
-start_test = '1980-01-31'
-end_test   = '1985-12-31'
+start_test = '1980-01-01'
+end_test = '1985-01-01'
 time_index = pd.date_range("1956-01-01", periods=len(data), freq="ME")
 data = pd.DataFrame({"Value": data["Monthly beer production"].values}, index=time_index)
 print(len(data))
 
 # Étape 5 : Visualiser la série temporelle brute
 
-# plt.figure(figsize=(12,5))
-# plt.plot(data.Value)
-# plt.title("beer sales")
-# plt.xlabel("time")
-# plt.ylabel("sales")
-# plt.grid(True)
-# plt.show()
+plt.figure(figsize=(12,5))
+plt.plot(data.Value)
+plt.title("beer sales")
+plt.xlabel("time")
+plt.ylabel("sales")
+plt.grid(True)
+plt.show()
 
 # Étape 6 : Gérer les valeurs manquantes
 
@@ -40,9 +40,9 @@ data["Value_clean"] = np.where(z > 3, data.Value.median(), data.Value)
 
 # Étape 8 : Décomposition des séries temporelles
 
-# decomp = seasonal_decompose(data.Value_clean.dropna(), model="additive", period=12)
-# decomp.plot()
-# plt.show()
+decomp = seasonal_decompose(data.Value_clean.dropna(), model="additive", period=12)
+decomp.plot()
+plt.show()
 
 # Étape 9 : Entraînement automatique SARIMA
 
@@ -71,4 +71,8 @@ plt.plot(train, label="train")
 plt.plot(test, label="réel", linewidth=2)
 plt.plot(forecast, '--', label="prévision")
 
+plt.axvline(pd.Timestamp("1980-01-01"),
+            color='red',
+            linestyle=':',
+            label='début prévision')
 plt.show()

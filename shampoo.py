@@ -60,7 +60,7 @@ model.summary()
 
 # Étape 10 : Prévision sur l’ensemble de test et représentation graphique des résultats
 
-forecast = model.predict(n_periods=6)
+forecast = model.predict(n_periods=10)
 forecast = pd.Series(forecast, index=test.index)
 
 plt.figure(figsize=(12,5))
